@@ -3286,7 +3286,7 @@
       "entries": [
         {
           "id": "POL-OTHER-2:1",
-          "label": "Serial number [redacted]",
+          "label": "Serial number {serial_number}",
           "type": "Setting",
           "destination": "",
           "note": "",
