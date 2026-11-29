@@ -3,6 +3,7 @@
   "variables": {
     "software_version": "6.58",
     "printer_model": "KFI Naut324C",
-    "service_authorization_id": "TIDEL"
+    "service_authorization_id": "TIDEL",
+    "serial_number": "UH28803"
   }
 }
