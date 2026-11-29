@@ -1,0 +1,165 @@
+{
+  "start_screen": "EXAMPLE-MENU",
+  "screens": [
+    {
+      "id": "EXAMPLE-MENU",
+      "title": "Synthetic editor demonstration",
+      "parent": "",
+      "screen_type": "Menu",
+      "entries": [
+        {
+          "label": "Examples",
+          "type": "Opens screen",
+          "destination": "EXAMPLE-SETTINGS"
+        },
+        {
+          "label": "Notice",
+          "type": "Unmapped choice",
+          "action": {
+            "kind": "notice",
+            "message": "Synthetic fixture only."
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXAMPLE-SETTINGS",
+      "title": "Synthetic settings (not Tidel data)",
+      "parent": "EXAMPLE-MENU",
+      "screen_type": "Settings",
+      "scope": "example",
+      "entries": [
+        {
+          "id": "example-mode",
+          "label": "Example mode: Standard",
+          "type": "Setting",
+          "editor": {
+            "kind": "choice",
+            "title": "Select example mode",
+            "value": "standard",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "display_label": "Example mode: Standard"
+              },
+              {
+                "value": "compact",
+                "label": "Compact",
+                "display_label": "Example mode: Compact"
+              }
+            ]
+          }
+        },
+        {
+          "id": "example-number",
+          "label": "Example quantity: 3",
+          "type": "Setting",
+          "editor": {
+            "kind": "number",
+            "title": "Example quantity",
+            "value": 3,
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "keypad": true,
+            "display_template": "Example quantity: {value}"
+          }
+        },
+        {
+          "id": "example-text",
+          "label": "Example name: Demo",
+          "type": "Setting",
+          "editor": {
+            "kind": "text",
+            "value": "Demo",
+            "min_length": 1,
+            "max_length": 12,
+            "display_template": "Example name: {value}"
+          }
+        },
+        {
+          "label": "Save",
+          "type": "Action",
+          "action": {
+            "kind": "commit",
+            "destination": "EXAMPLE-MENU"
+          }
+        },
+        {
+          "label": "More",
+          "type": "Navigation",
+          "destination": "EXAMPLE-NEXT"
+        },
+        {
+          "label": "Cancel",
+          "type": "Navigation",
+          "action": {
+            "kind": "discard",
+            "destination": "EXAMPLE-MENU"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXAMPLE-NEXT",
+      "title": "Synthetic settings page 2",
+      "parent": "EXAMPLE-SETTINGS",
+      "screen_type": "Settings",
+      "scope": "example",
+      "entries": [
+        {
+          "id": "example-boolean",
+          "label": "Example indicator: Off",
+          "type": "Setting",
+          "editor": {
+            "kind": "choice",
+            "value": false,
+            "options": [
+              {
+                "value": false,
+                "label": "Off",
+                "display_label": "Example indicator: Off"
+              },
+              {
+                "value": true,
+                "label": "On",
+                "display_label": "Example indicator: On"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Save",
+          "type": "Action",
+          "action": {
+            "kind": "commit",
+            "destination": "EXAMPLE-MENU"
+          }
+        },
+        {
+          "label": "Previous",
+          "type": "Navigation",
+          "destination": "EXAMPLE-SETTINGS"
+        },
+        {
+          "label": "More",
+          "type": "Navigation",
+          "action": {
+            "kind": "noop"
+          }
+        },
+        {
+          "label": "Cancel",
+          "type": "Navigation",
+          "action": {
+            "kind": "discard",
+            "destination": "EXAMPLE-MENU"
+          }
+        }
+      ]
+    }
+  ],
+  "photo_index": [],
+  "gaps": []
+}
