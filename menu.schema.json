@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tidel S4 simulator menu data v1",
+  "type": "object",
+  "properties": {
+    "start_screen": {
+      "type": "string"
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "screen_type": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "object",
+            "properties": {
+              "columns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "control_columns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "button_height": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 35
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string"
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "disabled": {
+                  "type": "boolean"
+                },
+                "placement": {
+                  "type": "object",
+                  "properties": {
+                    "area": {
+                      "enum": [
+                        "body",
+                        "controls"
+                      ]
+                    },
+                    "row": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "column": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "span": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                },
+                "editor": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "choice",
+                        "number",
+                        "text"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "apply_label": {
+                      "type": "string"
+                    },
+                    "cancel_label": {
+                      "type": "string"
+                    },
+                    "input_label": {
+                      "type": "string"
+                    },
+                    "display_template": {
+                      "type": "string"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "step": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "keypad": {
+                      "type": "boolean"
+                    },
+                    "min_length": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "max_length": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "options": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": [
+                              "string",
+                              "number",
+                              "boolean"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "display_label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ],
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value"
+                  ],
+                  "additionalProperties": true,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "const": "choice"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "options"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "const": "number"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "const": "text"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "action": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "navigate",
+                        "commit",
+                        "discard",
+                        "back",
+                        "notice",
+                        "noop"
+                      ]
+                    },
+                    "destination": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "all": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "label",
+                "type"
+              ],
+              "additionalProperties": true,
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "editor"
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "required": [
+                        "action"
+                      ]
+                    },
+                    "properties": {
+                      "destination": {
+                        "const": ""
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "entries"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "photo_index": {
+      "type": "array"
+    },
+    "gaps": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "screens"
+  ],
+  "additionalProperties": true
+}
