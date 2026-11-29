@@ -1,8 +1,0 @@
-{
-  "schema_version": 1,
-  "users": null,
-  "selected_user_id": "demo-root",
-  "variables": {},
-  "saved_settings": {},
-  "note": "Null users seeds the editable roster from predefined_users.json. Export State writes the actual roster and configuration."
-}
