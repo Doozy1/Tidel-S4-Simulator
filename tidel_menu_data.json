@@ -2734,7 +2734,7 @@
       "entries": [
         {
           "id": "POL-SEC-4:1",
-          "label": "Service Authorization ID: TIDEL",
+          "label": "Service Authorization ID: {service_authorization_id}",
           "type": "Setting",
           "destination": "",
           "note": "",
