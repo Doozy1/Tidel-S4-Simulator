@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "variables": {
+    "software_version": "6.58",
+    "printer_model": "KFI Naut324C",
+    "store_name": "DEMO STORE",
+    "store_number": "000000000001",
+    "safe_number": "1",
+    "end_of_day_time": "23:50",
+    "register_name": "DEMO-POS1",
+    "contrast": 100,
+    "demo_report_start": "Previous business day",
+    "demo_report_end": "Right Now",
+    "demo_period_1": "Demo business day 1",
+    "demo_period_2": "Demo business day 2",
+    "demo_period_3": "Demo business day 3",
+    "demo_period_4": "Demo business day 4"
+  }
+}
